@@ -1,12 +1,10 @@
-var first = require('first-match');
-var nub = require('nub');
 var data = require('./data');
 var publishDate = require('./iso-4217-publish-date');
 
 var code = function(code) {
   code = code.toUpperCase();
 
-  return first(data, function(c) {
+  return data.find(function(c) {
     return c.code === code;
   });
 };
@@ -18,7 +16,7 @@ var country = function(country) {
   });
 };
 var number = function(number) {
-  return first(data, function(c) {
+  return data.find(function(c) {
     return c.number === String(number);
   });
 };
@@ -47,7 +45,7 @@ var countries = function() {
     .map(function(c) {
       return c.countries;
     });
-  return nub(Array.prototype.concat.apply([], m));
+  return [...new Set(Array.prototype.concat.apply([], m))];
 };
 
 exports.code = code;
