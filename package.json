@@ -15,8 +15,7 @@
     "lookup"
   ],
   "dependencies": {
-    "first-match": "~0.0.1",
-    "nub": "~0.0.0"
+    "first-match": "~0.0.1"
   },
   "devDependencies": {
     "@gouch/to-title-case": "^2.2.1",
